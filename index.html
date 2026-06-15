@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignHub - Product Designer Collaboration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">🎨 DesignHub</div>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showSection('feed')">Feed</a></li>
+                    <li><a href="#" onclick="showSection('messages')">Messages</a></li>
+                    <li><a href="#" onclick="showSection('files')">Files</a></li>
+                    <li><a href="#" onclick="showSection('screenshare')">Screen Share</a></li>
+                    <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+                </ul>
+                <div class="user-avatar" id="navAvatar" onclick="showSection('profile')">👤</div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <aside class="sidebar">
+                <div class="online-users">
+                    <h3>👥 Online</h3>
+                    <div class="user-list" id="onlineUsersList">
+                        <div class="user-item online" id="currentUserItem">You (Loading...)</div>
+                        <div class="user-item online">Sarah (Senior)</div>
+                        <div class="user-item online">Mike (Junior)</div>
+                        <div class="user-item online">Lisa (Senior)</div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <section id="feed" class="section active">
+                    <h2>Design Feed</h2>
+                    <div class="post-form">
+                        <textarea placeholder="Share your design thoughts..." id="postText"></textarea>
+                        <button onclick="createPost()">Post</button>
+                    </div>
+                    <div class="feed-posts" id="feedPosts">
+                        <div class="post">
+                            <div class="post-header">
+                                <span class="author">Sarah (Senior Designer)</span>
+                                <span class="time">2 hours ago</span>
+                            </div>
+                            <p class="post-content">Just finished the new user onboarding flow! 🎯</p>
+                            <div class="post-actions">
+                                <button class="action-btn">👍 Like (5)</button>
+                                <button class="action-btn">💬 Comment (2)</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="messages" class="section">
+                    <h2>Direct Messages</h2>
+                    <div class="messages-container">
+                        <div class="messages-list">
+                            <div class="message-item active" onclick="selectChat('sarah')">
+                                <span class="status online"></span>
+                                <span>Sarah (Senior)</span>
+                            </div>
+                            <div class="message-item" onclick="selectChat('mike')">
+                                <span class="status online"></span>
+                                <span>Mike (Junior)</span>
+                            </div>
+                            <div class="message-item" onclick="selectChat('lisa')">
+                                <span class="status online"></span>
+                                <span>Lisa (Senior)</span>
+                            </div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-header">
+                                <h3 id="chatUserName">Sarah (Senior Designer)</h3>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message received">
+                                    <p><strong>Sarah:</strong> Hey! Can you review my designs?</p>
+                                    <span class="timestamp">10:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="messageInput" placeholder="Type a message..." />
+                                <button onclick="sendMessage()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="files" class="section">
+                    <h2>Shared Files</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <p>📁 Drag & drop files here or click to upload</p>
+                        <button onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                        <input type="file" id="fileInput" multiple hidden onchange="handleFileUpload(event)">
+                    </div>
+                    <div class="files-list" id="filesList">
+                        <div class="file-item">
+                            <span>🎨</span>
+                            <div>
+                                <p>Wireframes_v2.fig</p>
+                                <small>Sarah • 2.5 MB • 2 hours ago</small>
+                            </div>
+                            <button onclick="downloadFile('Wireframes_v2.fig')">⬇️ Download</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="screenshare" class="section">
+                    <h2>Screen Sharing</h2>
+                    <div class="screenshare-container">
+                        <div class="screenshare-video">🖥️ Screen Share Active</div>
+                        <div class="screenshare-controls">
+                            <button class="btn-primary" onclick="startScreenShare()">📹 Start Sharing</button>
+                            <button class="btn-secondary" onclick="stopScreenShare()">⏹️ Stop Sharing</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="profile" class="section">
+                    <h2>My Profile</h2>
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar-edit">
+                                <div class="profile-avatar" id="profileAvatarDisplay">👨‍💼</div>
+                                <input type="file" id="profilePictureInput" accept="image/*" hidden onchange="handleProfilePictureChange(event)">
+                                <button class="avatar-btn" onclick="document.getElementById('profilePictureInput').click()">Change Photo</button>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-group">
+                                <label>Full Name:</label>
+                                <input type="text" id="profileName" value="John Doe" placeholder="Enter your name">
+                            </div>
+                            <div class="detail-group">
+                                <label>Email:</label>
+                                <input type="email" id="profileEmail" value="john@example.com" placeholder="Enter your email">
+                            </div>
+                            <div class="detail-group">
+                                <label>Designation:</label>
+                                <select id="profileDesignation">
+                                    <option>Junior Designer</option>
+                                    <option>Senior Designer</option>
+                                    <option>Lead Designer</option>
+                                </select>
+                            </div>
+                            <div class="detail-group">
+                                <label>Bio:</label>
+                                <textarea id="profileBio" placeholder="Tell us about yourself...">Passionate about UI/UX design and collaboration</textarea>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+                        <button class="btn-secondary" onclick="logout()">🚪 Logout</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

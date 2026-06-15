@@ -1,0 +1,85 @@
+﻿/* Profile */
+.profile-card {
+    background: #f9f9f9;
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-avatar-edit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-avatar {
+    font-size: 5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    display: inline-block;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.1);
+}
+
+.avatar-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.avatar-btn:hover {
+    background: #5568d3;
+}
+
+.profile-details {
+    margin-bottom: 1.5rem;
+}
+
+.detail-group {
+    margin-bottom: 1.5rem;
+}
+
+.detail-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.detail-group input,
+.detail-group select,
+.detail-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.detail-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.detail-group input:focus,
+.detail-group select:focus,
+.detail-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
